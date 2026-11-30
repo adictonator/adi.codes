@@ -5,7 +5,7 @@ import ProjectsClient from './projects-client'
 export const metadata = pageMetadata({
 	title: 'Projects — iOS Apps, WordPress Plugins & Web Apps',
 	description:
-		'Shipped work by Aditya Bhaskar Sharma: iOS and macOS apps built solo, idea to App Store, WordPress plugins on 10,000+ sites, client builds, and what is in progress.',
+		'Shipped work by Aditya Bhaskar Sharma: iOS and macOS apps built solo, WordPress plugins on 10,000+ sites, client builds, and what is in progress.',
 	path: '/projects',
 })
 

@@ -122,10 +122,11 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body className="font-fira bg-background h-full min-w-0 antialiased">
-				<Script
-					id="json-ld-person"
+				{/* A plain <script>, not next/script: <Script> pushed this into
+				    self.__next_s and injected it after hydration, so the served
+				    HTML had no structured data for crawlers that don't run JS. */}
+				<script
 					type="application/ld+json"
-					strategy="beforeInteractive"
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify(personJsonLd),
 					}}

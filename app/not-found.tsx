@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import PageShell from '@/components/page-shell'
 
-// Next.js already marks 404s noindex; just don't claim the homepage's URL.
+// Next.js adds its own robots "noindex" to 404s, but the root layout's
+// "index, follow" (and the googlebot tag) still rendered beside it. Override
+// both so the page says one thing. And don't claim the homepage's URL.
 export const metadata: Metadata = {
 	title: 'Page not found',
+	robots: { index: false, follow: true },
 	alternates: { canonical: null },
 	openGraph: null,
 }

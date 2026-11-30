@@ -22,7 +22,9 @@ const posts = (() => {
 })()
 
 // Real per-post lastmod, so crawlers aren't told every page changed on every
-// build. Falls back to the build time for non-blog routes.
+// build. Other routes get no lastmod at all: a build timestamp on every page
+// is exactly the "changed on every build" signal that teaches Google to
+// ignore the field for the whole sitemap.
 const postDates = Object.fromEntries(
 	posts
 		.filter(post => post.lastmod)
@@ -39,6 +41,29 @@ const draftRoutes = posts
 // /blog is noindex while every post is a draft (see app/blog/page.tsx), so it
 // shouldn't be listed either. It comes back on the first build with a post.
 const hasPublishedPosts = posts.some(post => post.status !== 'draft')
+
+// Training and dataset crawlers, from AI Blackout's crawler list (see the
+// robots.txt policies below for why AI search agents are left alone).
+const aiTrainingBots = [
+	'GPTBot',
+	'ClaudeBot',
+	'anthropic-ai',
+	'Google-Extended',
+	'GoogleOther',
+	'Applebot-Extended',
+	'meta-externalagent',
+	'FacebookBot',
+	'Bytespider',
+	'TikTokSpider',
+	'Amazonbot',
+	'CCBot',
+	'Diffbot',
+	'ImagesiftBot',
+	'Omgilibot',
+	'Timpibot',
+	'cohere-ai',
+	'AI2Bot',
+]
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
@@ -73,7 +98,20 @@ module.exports = {
 			priority:
 				priorities[path] ??
 				(path.startsWith('/blog/') ? 0.7 : config.priority),
-			lastmod: postDates[path] ?? new Date().toISOString(),
+			lastmod: postDates[path],
 		}
+	},
+	autoLastmod: false,
+	robotsTxtOptions: {
+		policies: [
+			{ userAgent: '*', allow: '/' },
+			// /license and ai.txt prohibit AI training, so say it where crawlers
+			// actually look. Training and dataset bots only: AI search and
+			// user-fetch agents (OAI-SearchBot, ChatGPT-User, Claude-SearchBot,
+			// Claude-User, PerplexityBot, Perplexity-User) stay allowed, so
+			// people asking an AI assistant about me still find this site.
+			// One policy per bot: next-sitemap takes a single userAgent string.
+			...aiTrainingBots.map(userAgent => ({ userAgent, disallow: '/' })),
+		],
 	},
 }

@@ -14,7 +14,7 @@ import {
 export const metadata = pageMetadata({
 	title: 'Content License & Terms',
 	description:
-		'How you can share content from adi.codes: CC BY-NC-ND 4.0 with attribution, and no use for AI training, datasets or model development without written permission.',
+		'How to share adi.codes content: CC BY-NC-ND 4.0 with attribution, and no use for AI training, datasets or model development without written permission.',
 	path: '/license',
 })
 
