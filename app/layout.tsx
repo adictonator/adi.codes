@@ -1,6 +1,6 @@
 import './globals.css'
 import { Suspense } from 'react'
-import { Fira_Code, IBM_Plex_Mono } from 'next/font/google'
+import { preload } from 'react-dom'
 import Script from 'next/script'
 import { Providers } from './providers'
 import { ToastProvider } from '@/components/ui/toast'
@@ -10,32 +10,28 @@ import { GoogleAnalyticsListener } from '@/components/analytics/google-analytics
 import { AnalyticsInteractions } from '@/components/analytics/analytics-interactions'
 import { GA_MEASUREMENT_ID, isGaEnabled } from '@/lib/ga'
 import { siteConfig } from '@/lib/site'
+import { pageMetadata } from '@/lib/metadata'
+import type { Metadata, Viewport } from 'next'
 
-const firaCode = Fira_Code({
-	subsets: ['latin'],
-	weight: ['400', '700'],
-	variable: '--font-fira',
-})
+// Fonts are self-hosted, see the @font-face rules in globals.css. Preload the
+// latin files every page renders with, as next/font/google used to.
+const preloadedFonts = [
+	'/fonts/fira-code-latin.woff2',
+	'/fonts/ibm-plex-mono-400-latin.woff2',
+	'/fonts/ibm-plex-mono-500-latin.woff2',
+	'/fonts/ibm-plex-mono-700-latin.woff2',
+]
 
-const ibmPlex = IBM_Plex_Mono({
-	subsets: ['latin'],
-	weight: ['400', '500', '700'],
-	variable: '--font-ibm',
-})
-
-export const metadata = {
+export const metadata: Metadata = {
 	metadataBase: new URL(siteConfig.url),
+	...pageMetadata({ description: siteConfig.description, path: '/' }),
 	title: {
 		default: siteConfig.title,
 		template: `%s — ${siteConfig.name}`,
 	},
-	description: siteConfig.description,
 	keywords: [...siteConfig.baseKeywords],
 	authors: [{ name: siteConfig.name, url: siteConfig.url }],
 	creator: siteConfig.name,
-	alternates: {
-		canonical: '/',
-	},
 	robots: {
 		index: true,
 		follow: true,
@@ -46,27 +42,14 @@ export const metadata = {
 			'max-snippet': -1,
 		},
 	},
-	openGraph: {
-		type: 'website',
-		url: siteConfig.url,
-		title: siteConfig.title,
-		description: siteConfig.description,
-		siteName: siteConfig.shortName,
-		images: [
-			{
-				url: '/assets/og.png',
-				width: 1200,
-				height: 630,
-				alt: `${siteConfig.name} — ${siteConfig.role} portfolio`,
-			},
-		],
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: siteConfig.title,
-		description: siteConfig.description,
-		images: ['/assets/og.png'],
-	},
+}
+
+// Colours the mobile browser's toolbar to match the page background.
+export const viewport: Viewport = {
+	themeColor: [
+		{ media: '(prefers-color-scheme: light)', color: '#f5f5f3' },
+		{ media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+	],
 }
 
 const personJsonLd = {
@@ -81,11 +64,15 @@ const personJsonLd = {
 			image: `${siteConfig.url}${siteConfig.image}`,
 			email: `mailto:${siteConfig.email}`,
 			jobTitle: siteConfig.role,
-			description: siteConfig.description,
+			description: siteConfig.longDescription,
 			worksFor: {
 				'@type': 'Organization',
 				name: 'LazyCodeLab',
-				url: 'https://lazycodelab.com',
+				url: siteConfig.studio.url,
+			},
+			homeLocation: {
+				'@type': 'Place',
+				name: siteConfig.availability.location,
 			},
 			alumniOf: {
 				'@type': 'CollegeOrUniversity',
@@ -108,6 +95,7 @@ const personJsonLd = {
 				'Laravel',
 				'PHP',
 				'Shopify',
+				'WordPress plugin development',
 				'App Store Optimization',
 			],
 			sameAs: [...siteConfig.sameAs],
@@ -128,14 +116,17 @@ export default function RootLayout({
 }: {
 	children: React.ReactNode
 }) {
+	for (const href of preloadedFonts)
+		preload(href, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
+
 	return (
 		<html lang="en" suppressHydrationWarning>
-			<body
-				className={`${firaCode.variable} ${ibmPlex.variable} font-fira bg-background h-full min-w-0 antialiased`}>
-				<Script
-					id="json-ld-person"
+			<body className="font-fira bg-background h-full min-w-0 antialiased">
+				{/* A plain <script>, not next/script: <Script> pushed this into
+				    self.__next_s and injected it after hydration, so the served
+				    HTML had no structured data for crawlers that don't run JS. */}
+				<script
 					type="application/ld+json"
-					strategy="beforeInteractive"
 					dangerouslySetInnerHTML={{
 						__html: JSON.stringify(personJsonLd),
 					}}

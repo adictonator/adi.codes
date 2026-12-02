@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowUpRight, Terminal } from 'lucide-react'
+import { useMounted } from '@/hooks/use-mounted'
 
 export default function NoBlogs() {
+	const mounted = useMounted()
+
 	const [isTyping, setIsTyping] = useState(true)
 	const [showCursor, setShowCursor] = useState(true)
 	const [terminalText, setTerminalText] = useState('')
@@ -69,7 +72,7 @@ export default function NoBlogs() {
 								|___/
 `
 	return (
-		<div className="min-h-[400px] border border-dashed border-neutral-700/80 bg-neutral-950">
+		<div className="min-h-100 border border-dashed border-neutral-700/80 bg-neutral-950">
 			<div className="h-full p-6">
 				<div className="flex h-full flex-col">
 					{/* Terminal Header */}
@@ -95,7 +98,7 @@ export default function NoBlogs() {
 
 					{/* ASCII Art */}
 					<motion.div
-						initial={{ opacity: 0 }}
+						initial={mounted ? { opacity: 0 } : false}
 						animate={{ opacity: 1 }}
 						transition={{ delay: 3, duration: 1 }}
 						className="mt-4 font-mono text-xs text-blue-400/80">
@@ -104,7 +107,7 @@ export default function NoBlogs() {
 
 					{/* Coming Soon Message */}
 					<motion.div
-						initial={{ opacity: 0, y: 20 }}
+						initial={mounted ? { opacity: 0, y: 20 } : false}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ delay: 4, duration: 0.6 }}
 						className="mt-6 flex items-center justify-between">
@@ -119,7 +122,7 @@ export default function NoBlogs() {
 						</div>
 
 						<Link
-							href="/rss"
+							href="/feed.xml"
 							className="flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-900/50 px-3 py-1.5 text-sm text-neutral-400 hover:bg-neutral-900 hover:text-neutral-300">
 							<span>Subscribe</span>
 							<ArrowUpRight className="h-3.5 w-3.5" />

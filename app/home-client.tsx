@@ -8,18 +8,10 @@ import { BackgroundEffect } from '@/components/ui/background-effect'
 import MobileNavigation from '@/components/mobile-navigation'
 import { useMobileDetection } from '@/hooks/use-mobile-detection'
 import { cn } from '@/lib/utils'
-
-type PostData = {
-	slug: string
-	title?: string
-	date?: string
-	description?: string
-	tags?: string[]
-	[key: string]: any
-}
+import type { Post } from '@/lib/mdx'
 
 interface HomeClientProps {
-	posts: PostData[]
+	posts: Post[]
 }
 
 export default function HomeClient({ posts }: HomeClientProps) {
@@ -63,7 +55,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
 	return (
 		<main
 			className={cn('relative', {
-				'flex h-screen flex-row': !isMobile,
+				'flex h-dvh flex-row': !isMobile,
 			})}>
 			{!isMobile ? (
 				<>
@@ -93,6 +85,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
 					/>
 				</>
 			)}
+			{!isMobile && <ThemeToggle />}
 			<BackgroundEffect variant="grid" intensity={0.4} opacity={0.7} />
 		</main>
 	)
