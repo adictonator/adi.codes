@@ -175,7 +175,7 @@ export default function AnimatedBlogPost({
 				initial={mounted ? { opacity: 0 } : false}
 				animate={{ opacity: 1 }}
 				transition={{ delay: 0.2 }}
-				className="prose prose-site prose-p:text-lg prose-p:leading-relaxed prose-headings:font-light prose-headings:tracking-tight prose-h2:mt-16 prose-h2:border-b prose-h2:border-dashed prose-h2:border-neutral-800 prose-h2:pb-4 prose-h2:text-2xl sm:prose-h2:text-3xl prose-h3:mt-8 prose-h3:text-xl sm:prose-h3:text-2xl prose-code:font-mono prose-pre:my-0 prose-a:no-underline hover:prose-a:underline prose-blockquote:border-l-2 prose-blockquote:font-normal prose-blockquote:not-italic prose-ul:my-8 prose-li:my-2 prose-hr:border-dashed prose-img:border prose-img:border-dashed prose-img:border-neutral-800 max-w-none">
+				className="prose prose-site prose-p:text-lg prose-p:leading-relaxed prose-headings:font-light prose-headings:tracking-tight prose-h2:mt-16 prose-h2:border-b prose-h2:border-dashed prose-h2:border-neutral-800 prose-h2:pb-4 prose-h2:text-2xl sm:prose-h2:text-3xl prose-h3:mt-8 prose-h3:text-xl sm:prose-h3:text-2xl prose-code:font-mono prose-pre:my-0 prose-blockquote:border-l-2 prose-blockquote:font-normal prose-blockquote:not-italic prose-ul:my-8 prose-li:my-2 prose-hr:border-dashed prose-img:border prose-img:border-dashed prose-img:border-neutral-800 max-w-none">
 				{children}
 			</motion.div>
 

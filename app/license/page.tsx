@@ -284,7 +284,7 @@ export default function LicensePage() {
 								To request permission,{' '}
 								<a
 									href={mailto('License request via adi.codes')}
-									className="border-b border-dashed border-neutral-700 text-neutral-300 hover:text-emerald-400">
+									className="link">
 									email me
 								</a>{' '}
 								with:

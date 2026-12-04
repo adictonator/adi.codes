@@ -38,13 +38,13 @@ export default function Footer() {
 									stuff.{' '}
 									<Link
 										href="/license"
-										className="text-blue-400 hover:underline">
+										className="link">
 										License
 									</Link>{' '}
 									·{' '}
 									<a
 										href={siteConfig.feed}
-										className="text-blue-400 hover:underline">
+										className="link">
 										RSS
 									</a>
 								</p>

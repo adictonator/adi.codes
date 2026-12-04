@@ -27,7 +27,7 @@ export default function CopyrightNotice({
 					share it with credit, but not for AI training.{' '}
 					<Link
 						href="/license"
-						className="text-blue-400 hover:underline">
+						className="link">
 						Full license
 					</Link>
 				</p>
@@ -112,7 +112,7 @@ export default function CopyrightNotice({
 
 					<Link
 						href="/license"
-						className="group inline-flex items-center gap-2 text-xs text-blue-400 transition-colors hover:text-blue-300">
+						className="group link inline-flex items-center gap-2 text-xs">
 						<span>Read the full license terms</span>
 						<ExternalLink className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 					</Link>
@@ -125,7 +125,7 @@ export default function CopyrightNotice({
 				inquiries or permission requests,{' '}
 				<a
 					href={mailto('License request via adi.codes')}
-					className="text-blue-400 hover:underline">
+					className="link">
 					email me
 				</a>
 				.

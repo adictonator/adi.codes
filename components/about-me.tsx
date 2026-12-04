@@ -35,7 +35,7 @@ export default function AboutMe() {
 							And of course, always experimenting with more cool{' '}
 							<a
 								href="#skills"
-								className="border-border hover:border-primary-foreground border-b border-dashed">
+								className="link">
 								tech stuff
 							</a>{' '}
 							whenever possible.
@@ -45,7 +45,7 @@ export default function AboutMe() {
 							full-time, contract or freelance.{' '}
 							<a
 								href="#hire"
-								className="border-border hover:border-primary-foreground text-primary border-b border-dashed">
+								className="link">
 								Here&apos;s how to reach me
 							</a>
 							.
