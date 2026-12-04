@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion'
 import { ReactNode, useEffect, useMemo, useRef } from 'react'
 import AuthorCard from './author-card'
-import CopyrightNotice from './copyright-notice'
 import TagList from './tag-list'
 import type { Post } from '@/lib/mdx'
 import { formatDate } from '@/lib/format'
@@ -187,11 +186,6 @@ export default function AnimatedBlogPost({
 				</div>
 
 				<AuthorCard related={related} />
-
-				<CopyrightNotice
-					year={new Date(date).getUTCFullYear()}
-					minimal
-				/>
 			</footer>
 		</article>
 	)
