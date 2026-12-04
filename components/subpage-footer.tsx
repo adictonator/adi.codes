@@ -51,7 +51,7 @@ export default function SubpageFooter() {
 			</nav>
 			<p className="mt-3 text-neutral-600">
 				&copy; {new Date().getFullYear()} {siteConfig.name} ·{' '}
-				<Link href="/license" className={linkClass}>
+				<Link href="/license" className="link">
 					license
 				</Link>
 			</p>

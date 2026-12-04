@@ -91,7 +91,7 @@ export default function CreativeLab() {
 									<br />
 									<Link
 										href="/projects"
-										className="text-neutral-500 underline-offset-2 hover:underline">
+										className="link">
 										See all projects
 									</Link>
 								</p>

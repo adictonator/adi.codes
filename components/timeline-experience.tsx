@@ -40,7 +40,7 @@ export default function TimelineExperience() {
 										href={exp.companyUrl}
 										target="_blank"
 										rel="noopener noreferrer"
-										className="border-border hover:text-primary border-b border-dashed">
+										className="link">
 										{exp.company}
 									</a>
 								) : (

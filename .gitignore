@@ -38,3 +38,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# seo:score output (scripts/seo-score.js); nothing reads these
+scripts/seo-reports/

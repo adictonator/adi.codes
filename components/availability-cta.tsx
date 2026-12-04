@@ -97,7 +97,7 @@ export default function AvailabilityCta({
 					target="_blank"
 					rel="noopener noreferrer"
 					onClick={() => trackHireClick({ method: 'lazycodelab' })}
-					className="inline-flex items-center gap-0.5 border-b border-dashed border-neutral-700 text-neutral-300 hover:text-emerald-400">
+					className="link inline-flex items-center gap-0.5">
 					{siteConfig.studio.name}
 					<ArrowUpRight className="size-3" />
 				</a>

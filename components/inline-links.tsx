@@ -12,8 +12,8 @@ import type { ReactNode } from 'react'
  */
 const linkPattern = /\[([^\]]+)\]\(([^)\s]+)\)/g
 
-const linkClass =
-	'text-neutral-200 underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-neutral-300'
+// The shared inline-link style, defined once in app/globals.css.
+const linkClass = 'link'
 
 function renderLink(label: string, href: string, key: number) {
 	if (href.startsWith('/'))

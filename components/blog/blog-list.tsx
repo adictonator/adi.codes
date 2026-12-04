@@ -56,7 +56,7 @@ export default function BlogList({ posts }: { posts: Post[] }) {
 						drafts. Grab the{' '}
 						<a
 							href={siteConfig.feed}
-							className="border-b border-dashed border-neutral-700 text-neutral-300 hover:text-emerald-400">
+							className="link">
 							RSS feed
 						</a>{' '}
 						and they&apos;ll show up when they ship.
